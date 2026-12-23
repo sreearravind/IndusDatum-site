@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sreearravind.github.io/IndusDatum-site/sitemap.xml
