@@ -6,7 +6,7 @@ This is the standalone, research-stage venture website for IndusDatum. It is ind
 
 ## Review and publication
 
-The initial implementation belongs to the `website-review` branch. **Do not merge, enable Pages, run a deployment or cross-link the founder's portfolio before explicit founder approval.** The repository is public, but the review branch is not a deployed website.
+The founder approved the first release on 23 December 2026. The review branch has been merged into `main`, and the site is published at [https://sreearravind.github.io/IndusDatum-site/](https://sreearravind.github.io/IndusDatum-site/). Future deployment runs remain manual and require the founder’s approval.
 
 The BHASKAR founder milestone is recorded without the registration identifier. Add the identifier only after the founder explicitly authorizes its public display. The website does not claim legal incorporation, DPIIT recognition, endorsement, paid deployments, or production certification.
 
@@ -58,10 +58,10 @@ python -m http.server 8000 --directory site
 
 Open http://localhost:8000/ . The generated `site/` files are also committed so opening `site/index.html` directly works for offline review. The demos, DOI and public repositories are external links and need internet access. Contact actions open the visitor's email client; the site does not submit or store any form data.
 
-## Deployment (only after approval)
+## Deployment and future updates (only after approval)
 
-1. Review the branch and merge its pull request to `main` only after founder approval.
-2. In **Settings → Pages → Build and deployment**, choose **GitHub Actions** as the source.
+1. Review any proposed changes and merge their pull request to `main` only after founder approval.
+2. **Settings → Pages → Build and deployment** is configured with **GitHub Actions** as the source.
 3. Open **Actions → Deploy IndusDatum to GitHub Pages → Run workflow**. Select the `main` branch and confirm founder approval using the required checkbox.
 4. The workflow regenerates the static pages, validates local paths and uploads only `site/`. No private material is involved. The workflow has **no push, PR or scheduled deployment trigger**.
 5. Confirm the deployment and smoke-test the homepage and all navigation links at https://sreearravind.github.io/IndusDatum-site/ .
