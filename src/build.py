@@ -104,6 +104,38 @@ def architecture():
     stages=[("Ingest","Lab tests · CSV · XLSX","Data acquisition"),("Govern","Map · validate · link","Data foundation"),("Analyse","Statistics · reliability","FDIP research; MDIP roadmap"),("Model","Route-aware ML · scrap-risk","FDIP research; MDIP proposed"),("Decide","Engineer review · action","Human-in-the-loop")]
     return '<ol class="architecture">'+''.join(f'<li><div class="stage-number">{i+1:02}</div><h3>{title}</h3><p>{detail}</p><small>{status}</small></li>' for i,(title,detail,status) in enumerate(stages))+'</ol>'+note('Conceptual common architecture. FDIP supports research analytics; MDIP currently provides the governance and traceability foundation. Factory analytics, predictive scrap-risk and industrial outcomes remain unvalidated.')
 
+def intelligence_funnel():
+    """Accessible HTML labels around a projected 3D, scroll-linked process model."""
+    sources=[
+        ("∿","Machines &amp; sensors"),("◇","CAD &amp; drawings"),
+        ("▤","Standards &amp; rule books"),("✓","Quality &amp; inspection"),
+        ("◫","Materials &amp; lab tests"),("▦","Production records"),
+    ]
+    inputs=''.join(f'<li><span class="flow-source-icon" aria-hidden="true">{icon}</span><strong>{title}</strong></li>' for icon,title in sources)
+    outputs=["Quality signals","Reliability estimates","Traceable evidence","Decision options"]
+    output_cards=''.join(f'<li>{title}</li>' for title in outputs)
+    return f'''<div class="intelligence-flow" data-intelligence-flow aria-label="Conceptual three-dimensional data-to-decision funnel">
+      <header class="flow-heading"><h3>Industrial data sources</h3><span>Conceptual workflow</span></header>
+      <ul class="flow-inputs" data-flow-stage="inputs">{inputs}</ul>
+      <div class="flow-3d-layout">
+        <figure class="flow-3d-figure" data-flow-figure role="img" aria-label="Perspective view of a translucent metallic funnel: six data streams enter at the top, pass through a model engine, and exit as refined engineering insights.">
+          <img src="assets/img/funnel-3d.webp" width="1440" height="1080" alt="Three-dimensional translucent funnel with data streams and a layered intelligence core" loading="lazy">
+          <canvas class="flow-canvas" width="720" height="540" aria-hidden="true"></canvas>
+        </figure>
+        <div class="flow-process">
+          <div class="flow-process-step" data-flow-stage="govern"><span class="flow-step-dot" aria-hidden="true"></span><div><h3>Integrate &amp; govern</h3><p>Validate · standardise · trace</p></div></div>
+          <div class="flow-process-step" data-flow-stage="intelligence"><span class="flow-step-dot" aria-hidden="true"></span><div><h3>Hybrid intelligence engine</h3><p>ML · statistics · physics · engineering rules</p></div></div>
+          <div class="flow-process-step" data-flow-stage="review"><span class="flow-step-dot" aria-hidden="true"></span><div><h3>Engineering validation</h3><p>Evidence · uncertainty · human review</p></div></div>
+        </div>
+      </div>
+      <div class="flow-output" data-flow-stage="outputs">
+        <header class="flow-output-header"><span class="output-mark" aria-hidden="true">✓</span><h3>Engineering decision support</h3></header>
+        <ul class="flow-results">{output_cards}</ul>
+        <p class="flow-review-note">Decision support, not autonomous decision-making.</p>
+      </div>
+      <div class="flow-boundary"><strong>Research-stage technology vision.</strong> FDIP: research analytics and ML. MDIP: data governance and traceability. Machine/CAD integration, standards-aware retrieval, advanced models and factory workflows are proposed directions; industrial validation pending.</div>
+    </div>'''
+
 def applications_cards():
     return grid(
         mini("Manufacturing MSMEs","Digitise material intake, batches and process records to improve evidence retrieval.","▦"),
@@ -134,11 +166,12 @@ def contact_cta():
     return f'''<div class="contact-banner"><div>{eyebrow("Work with IndusDatum")}<h2>Explore a research collaboration or industrial pilot.</h2><p>Connect on engineering data, manufacturing traceability, fatigue analytics or mentorship. We welcome bounded, permissioned pilot discussions.</p></div><div>{btn("Contact IndusDatum","contact.html")}</div></div>'''
 
 # Homepage
-home = f'''<section class="hero dark" id="top"><div class="wrap hero-grid"><div class="hero-copy">{eyebrow("Research-driven industrial technology")}<h1>Materials Intelligence<br><span>for Reliable</span><br>Manufacturing.</h1><p class="lead">Connecting materials science, manufacturing data and machine learning to make engineering evidence traceable, interpretable and useful.</p>{actions(btn("Explore platforms","#platforms"),btn("View research","#research","outline"))}<p class="hero-status"><span></span> Research-stage platforms · Industrial validation pending</p></div>{trace_visual()}</div></section>
+home = f'''<section class="hero dark" id="top"><div class="wrap hero-grid"><div class="hero-copy">{eyebrow("Research-driven industrial technology")}<h1>Materials Intelligence<br><span>for Reliable</span><br>Manufacturing.</h1><p class="lead">Connecting materials science, manufacturing data and machine learning to make engineering evidence traceable, interpretable and useful.</p>{actions(btn("Explore platforms","#platforms"),btn("View research","#research","outline"))}<a class="hero-flow-link" href="#architecture">Follow the data flow <span aria-hidden="true">↓</span></a><p class="hero-status"><span></span> Research-stage platforms · Industrial validation pending</p></div>{trace_visual()}</div></section>
 <div class="capability-strip"><div class="wrap"><span>Materials informatics</span><span>Fatigue engineering</span><span>Industrial AI</span><span>Industry 4.0</span></div></div>'''
 home += section("challenge",intro("The industrial challenge","Manufacturing evidence is too often disconnected.","From raw material intake to final inspection, engineering records are often scattered across files, machine exports and paper reports.")+grid(mini("Fragmented records","Different sources, naming conventions and spreadsheets make data difficult to connect.","▤"),mini("Limited traceability","Finding the link between a rejected part, its batch and process history takes time.","↳"),mini("Reliability gaps","Without consistent evidence and validation, statistical and ML insights are harder to trust.","∿")))
+home += section("architecture",intro("Technology architecture","From data to decisions.","Govern industrial evidence, apply engineering intelligence and support human judgement.")+intelligence_funnel(),"dark flow-section")
 home += section("platforms",intro("Technology platforms","Two platforms. One engineering philosophy.","Start with data integrity, preserve the evidence, and build analysis around engineering context.")+grid(platform_card("fdip"),platform_card("mdip"),cls="grid-2"),"offwhite")
-home += section("architecture",intro("Technology architecture","From data to engineering decisions.","A shared design principle: govern the data before applying statistical analysis, machine learning or industrial AI.")+architecture(),"dark")
+
 home += section("applications",intro("Industrial applications","Built around real engineering needs.","Target application areas for research translation and proposed pilots—not established customer deployments.")+applications_cards()+actions(link("Explore applications","applications.html")))
 home += section("research",intro("Research & validation","Evidence remains the foundation.","Experimental metallurgy, published fatigue-data research and transparent development boundaries.")+evidence()+publication_list()+actions(btn("Research and evidence","research.html","dark-btn")),"offwhite")
 home += section("milestones",intro("Startup ecosystem","Research translation milestones.","IndusDatum is an early-stage, founder-led venture progressing through research, technical development and ecosystem engagement.")+milestones())
@@ -213,3 +246,4 @@ files=["index.html","platforms.html","fdip.html","mdip.html","research.html","ap
 (OUT/"robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: "+BASE+"sitemap.xml\n")
 (OUT/".nojekyll").touch()
 print(f"Generated {len(files)} pages in {OUT}")
+
