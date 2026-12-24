@@ -105,69 +105,35 @@ def architecture():
     return '<ol class="architecture">'+''.join(f'<li><div class="stage-number">{i+1:02}</div><h3>{title}</h3><p>{detail}</p><small>{status}</small></li>' for i,(title,detail,status) in enumerate(stages))+'</ol>'+note('Conceptual common architecture. FDIP supports research analytics; MDIP currently provides the governance and traceability foundation. Factory analytics, predictive scrap-risk and industrial outcomes remain unvalidated.')
 
 def intelligence_funnel():
-    """Responsive, scroll-linked conceptual data flow; all labels remain ordinary HTML."""
+    """Accessible HTML labels around a projected 3D, scroll-linked process model."""
     sources=[
-        ("∿","Machines &amp; sensors","Machine logs · signals"),
-        ("◇","CAD &amp; drawings","Geometry · tolerances"),
-        ("▤","Standards &amp; rule books","Requirements · rules"),
-        ("✓","Quality &amp; inspection","Measurements · defects"),
-        ("◫","Materials &amp; lab tests","Properties · test results"),
-        ("▦","Production records","Lots · process history"),
+        ("∿","Machines &amp; sensors"),("◇","CAD &amp; drawings"),
+        ("▤","Standards &amp; rule books"),("✓","Quality &amp; inspection"),
+        ("◫","Materials &amp; lab tests"),("▦","Production records"),
     ]
-    inputs=''.join(f'<li><span class="flow-source-icon" aria-hidden="true">{icon}</span><strong>{title}</strong><span>{detail}</span></li>' for icon,title,detail in sources)
-    outputs=[
-        ("Quality signals","Scrap and process trends"),
-        ("Reliability estimates","Fatigue risk and uncertainty"),
-        ("Traceable evidence","Linked records and requirements"),
-        ("Decision options","Priorities for engineer review"),
-    ]
-    output_cards=''.join(f'<li><strong>{title}</strong><span>{detail}</span></li>' for title,detail in outputs)
-    return f'''<div class="intelligence-flow" data-intelligence-flow aria-label="Conceptual data-to-decision funnel">
+    inputs=''.join(f'<li><span class="flow-source-icon" aria-hidden="true">{icon}</span><strong>{title}</strong></li>' for icon,title in sources)
+    outputs=["Quality signals","Reliability estimates","Traceable evidence","Decision options"]
+    output_cards=''.join(f'<li>{title}</li>' for title in outputs)
+    return f'''<div class="intelligence-flow" data-intelligence-flow aria-label="Conceptual three-dimensional data-to-decision funnel">
       <header class="flow-heading"><h3>Industrial data sources</h3><span>Conceptual workflow</span></header>
       <ul class="flow-inputs" data-flow-stage="inputs">{inputs}</ul>
-      <div class="flow-convergence" data-flow-feed aria-hidden="true">
-        <span class="flow-wire wire-1"></span><span class="flow-wire wire-2"></span><span class="flow-wire wire-3"></span><span class="flow-wire wire-4"></span><span class="flow-wire wire-5"></span><span class="flow-wire wire-6"></span>
-        <i class="flow-packet" data-origin="8.33"></i><i class="flow-packet" data-origin="25"></i><i class="flow-packet" data-origin="41.67"></i><i class="flow-packet" data-origin="58.33"></i><i class="flow-packet" data-origin="75"></i><i class="flow-packet" data-origin="91.67"></i>
-      </div>
-      <div class="funnel-stack">
-        <div class="funnel-layer funnel-govern" data-flow-stage="govern">
-          <div class="funnel-surface" aria-hidden="true"></div>
-          <div class="funnel-layer-content">
-            <span class="flow-stage-label">Data integration &amp; governance</span>
-            <h3>Make fragmented records trustworthy.</h3>
-            <p>Ingest · standardise · validate · link · preserve provenance</p>
-          </div>
+      <div class="flow-3d-layout">
+        <figure class="flow-3d-figure" data-flow-figure role="img" aria-label="Perspective view of a translucent metallic funnel: six data streams enter at the top, pass through a model engine, and exit as refined engineering insights.">
+          <img src="assets/img/funnel-3d.webp" width="1440" height="1080" alt="Three-dimensional translucent funnel with data streams and a layered intelligence core" loading="lazy">
+          <canvas class="flow-canvas" width="720" height="540" aria-hidden="true"></canvas>
+        </figure>
+        <div class="flow-process">
+          <div class="flow-process-step" data-flow-stage="govern"><span class="flow-step-dot" aria-hidden="true"></span><div><h3>Integrate &amp; govern</h3><p>Validate · standardise · trace</p></div></div>
+          <div class="flow-process-step" data-flow-stage="intelligence"><span class="flow-step-dot" aria-hidden="true"></span><div><h3>Hybrid intelligence engine</h3><p>ML · statistics · physics · engineering rules</p></div></div>
+          <div class="flow-process-step" data-flow-stage="review"><span class="flow-step-dot" aria-hidden="true"></span><div><h3>Engineering validation</h3><p>Evidence · uncertainty · human review</p></div></div>
         </div>
-        <div class="flow-throat" aria-hidden="true"><i></i></div>
-        <div class="funnel-layer funnel-intelligence" data-flow-stage="intelligence">
-          <div class="funnel-surface" aria-hidden="true"></div>
-          <div class="funnel-layer-content">
-            <span class="flow-stage-label">Hybrid intelligence engine</span>
-            <h3>Transform data into engineering insight.</h3>
-            <ul class="engine-methods">
-              <li>Statistical &amp; reliability analysis</li><li>Machine learning</li>
-              <li>Physics-informed models</li><li>Engineering rules &amp; knowledge retrieval</li>
-            </ul>
-            <p>Method selection depends on data quality, engineering context and validation.</p>
-          </div>
-        </div>
-        <div class="flow-throat" aria-hidden="true"><i></i></div>
-        <div class="funnel-layer funnel-review" data-flow-stage="review">
-          <div class="funnel-surface" aria-hidden="true"></div>
-          <div class="funnel-layer-content">
-            <span class="flow-stage-label">Engineering validation</span>
-            <h3>Check evidence and uncertainty.</h3>
-            <p>Context · assumptions · verification · engineer review</p>
-          </div>
-        </div>
-        <div class="flow-outlet" aria-hidden="true"><span></span><i></i></div>
       </div>
       <div class="flow-output" data-flow-stage="outputs">
-        <header class="flow-output-header"><span class="output-mark" aria-hidden="true">✓</span><div><span class="flow-stage-label">Meaningful output</span><h3>Engineering decision support</h3></div></header>
+        <header class="flow-output-header"><span class="output-mark" aria-hidden="true">✓</span><h3>Engineering decision support</h3></header>
         <ul class="flow-results">{output_cards}</ul>
-        <p class="flow-review-note">Decision support, not autonomous decision-making. Engineers assess the evidence before acting.</p>
+        <p class="flow-review-note">Decision support, not autonomous decision-making.</p>
       </div>
-      <div class="flow-boundary"><strong>Research-stage technology vision</strong><p>FDIP implements research analytics and route-aware ML. MDIP implements core data governance and traceability. Machine and CAD integration, standards-aware retrieval, advanced models and factory decision workflows are proposed directions, subject to authorised data access and industrial validation.</p></div>
+      <div class="flow-boundary"><strong>Research-stage technology vision.</strong> FDIP: research analytics and ML. MDIP: data governance and traceability. Machine/CAD integration, standards-aware retrieval, advanced models and factory workflows are proposed directions; industrial validation pending.</div>
     </div>'''
 
 def applications_cards():
@@ -203,7 +169,7 @@ def contact_cta():
 home = f'''<section class="hero dark" id="top"><div class="wrap hero-grid"><div class="hero-copy">{eyebrow("Research-driven industrial technology")}<h1>Materials Intelligence<br><span>for Reliable</span><br>Manufacturing.</h1><p class="lead">Connecting materials science, manufacturing data and machine learning to make engineering evidence traceable, interpretable and useful.</p>{actions(btn("Explore platforms","#platforms"),btn("View research","#research","outline"))}<a class="hero-flow-link" href="#architecture">Follow the data flow <span aria-hidden="true">↓</span></a><p class="hero-status"><span></span> Research-stage platforms · Industrial validation pending</p></div>{trace_visual()}</div></section>
 <div class="capability-strip"><div class="wrap"><span>Materials informatics</span><span>Fatigue engineering</span><span>Industrial AI</span><span>Industry 4.0</span></div></div>'''
 home += section("challenge",intro("The industrial challenge","Manufacturing evidence is too often disconnected.","From raw material intake to final inspection, engineering records are often scattered across files, machine exports and paper reports.")+grid(mini("Fragmented records","Different sources, naming conventions and spreadsheets make data difficult to connect.","▤"),mini("Limited traceability","Finding the link between a rejected part, its batch and process history takes time.","↳"),mini("Reliability gaps","Without consistent evidence and validation, statistical and ML insights are harder to trust.","∿")))
-home += section("architecture",intro("Technology architecture","From fragmented data to informed decisions.","The IndusDatum vision: connect diverse industrial evidence, govern it, apply appropriate analytical methods and support engineering judgement.")+intelligence_funnel(),"dark flow-section")
+home += section("architecture",intro("Technology architecture","From data to decisions.","Govern industrial evidence, apply engineering intelligence and support human judgement.")+intelligence_funnel(),"dark flow-section")
 home += section("platforms",intro("Technology platforms","Two platforms. One engineering philosophy.","Start with data integrity, preserve the evidence, and build analysis around engineering context.")+grid(platform_card("fdip"),platform_card("mdip"),cls="grid-2"),"offwhite")
 
 home += section("applications",intro("Industrial applications","Built around real engineering needs.","Target application areas for research translation and proposed pilots—not established customer deployments.")+applications_cards()+actions(link("Explore applications","applications.html")))

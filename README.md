@@ -40,7 +40,7 @@ site/
   .nojekyll
   assets/
     css/site.css              # brand palette, layouts, responsive styles
-    js/site.js                # navigation, scroll-linked funnel, reduced-motion support, copy email
+    js/site.js                # navigation, scroll-linked 3D funnel, reduced-motion support, copy email
     img/                      # optimised public imagery and original brand assets
 tools/check.py               # static navigation/metadata/asset and flow checks
 tools/check_flow.js          # optional Node.js scroll-motion logic check
@@ -57,7 +57,7 @@ python tools/check.py
 python -m http.server 8000 --directory site
 ```
 
-Optional: run `node tools/check_flow.js` to check the funnel’s motion logic. Scroll down from the industrial challenge, or use the hero’s "Follow the data flow" link. The conceptual flow remains readable without JavaScript and respects reduced-motion preferences; the animation does not intercept or lock scrolling.
+Optional: run `node tools/check_flow.js` to check the funnel’s motion logic. Scroll down from the industrial challenge, or use the hero’s "Follow the data flow" link. The perspective-projected 3D model uses circular frustum geometry and a layered compute core; its static WebP render remains readable without JavaScript and respects reduced-motion preferences; the animation does not intercept or lock scrolling.
 
 Open http://localhost:8000/ . The generated `site/` files are also committed so opening `site/index.html` directly works for offline review. The demos, DOI and public repositories are external links and need internet access. Contact actions open the visitor's email client; the site does not submit or store any form data.
 
@@ -79,7 +79,7 @@ Never add proprietary material, credentials, raw private datasets or internal do
 - Founder photo: founder's existing public professional portfolio, `photo.jpg`, resized and stripped of metadata for web delivery.
 - `ecap-micrographs.webp`: crop of the ECAP 90° and 120° labelled panels from the founder's public 2024 3MT poster (https://sreearravind.github.io/sreearravind-site/3MT-poster.html). Cropping excludes unrelated poster text; the microscopy itself is not altered. Recheck that the original imagery is approved for this venture website before public deployment.
 - `mdip-architecture.webp`: resized public conceptual diagram from the MDIP Research Showcase. It represents intended architecture, not deployed technology.
-- Hero lineage, data-to-decision funnel, platform schematics, favicon and social graphic: original design elements. The home funnel illustrates the longer-term hybrid intelligence vision and explicitly distinguishes the implemented FDIP and MDIP scope from proposed integration and validation. The hero is explicitly marked conceptual; it does not represent a live dashboard or experimental output.
+- Hero lineage, 3D data-to-decision funnel (original projected geometry and matching WebP fallback), platform schematics, favicon and social graphic: original design elements. The home funnel illustrates the longer-term hybrid intelligence vision and explicitly distinguishes the implemented FDIP and MDIP scope from proposed integration and validation. The hero is explicitly marked conceptual; it does not represent a live dashboard or experimental output.
 - Publication acceptance and ecosystem milestones are based on the founder's 23 December 2026 career record; they are labelled as accepted or ecosystem engagement, not independent publication/deployment verification.
 - No third-party manufacturing photos or fabricated product screenshots have been added. Review-time enhancements can incorporate permissioned actual manufacturing photographs and UI screenshots once supplied/verified.
 

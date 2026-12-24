@@ -42,7 +42,10 @@ home=(SITE/'index.html').read_text()
 assert home.index('id="challenge"') < home.index('id="architecture"') < home.index('id="platforms"')
 assert home.count('data-intelligence-flow') == 1
 assert home.count('data-flow-stage=') == 5
-assert home.count('data-origin=') == 6
+assert home.count('flow-source-icon') == 6
+assert home.count('class="flow-canvas"') == 1
+assert 'assets/img/funnel-3d.webp' in home
+assert (SITE/'assets/img/funnel-3d.webp').is_file()
 assert 'Research-stage technology vision' in home and 'proposed directions' in home
 assert 'Decision support, not autonomous decision-making.' in home
 print('PASS: 8 pages; local links, fragments, image alt attributes, metadata, conceptual flow and publication boundaries.')
