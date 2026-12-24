@@ -1,10 +1,16 @@
 """Generate all public static pages. No runtime framework or external dependencies."""
 from pathlib import Path
 from html import escape
+from hashlib import sha256
 import json
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site"
+
+def asset_url(path):
+    """Refresh browser and CDN caches whenever an asset changes."""
+    version = sha256((OUT / path).read_bytes()).hexdigest()[:12]
+    return f"{path}?v={version}"
 BASE = "https://sreearravind.github.io/IndusDatum-site/"
 EMAIL = "arravindmani.505@gmail.com"
 PORTFOLIO = "https://sreearravind.github.io/sreearravind-site/"
@@ -73,8 +79,8 @@ def page(file,title,description,body):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B1828">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
-<link rel="stylesheet" href="assets/css/site.css">
-<script defer src="assets/js/site.js"></script>
+<link rel="stylesheet" href="{asset_url('assets/css/site.css')}">
+<script defer src="{asset_url('assets/js/site.js')}"></script>
 <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"WebSite","name":"IndusDatum","url":BASE,"description":description})}</script>
 </head>
 <body>{header(file)}<main id="main" tabindex="-1">{body}</main>{footer()}</body>
