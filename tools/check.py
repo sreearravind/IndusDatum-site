@@ -38,4 +38,12 @@ for f in SITE.rglob('*'):
     if f.suffix in ['.html','.js','.css','.txt','.xml']:
         value=f.read_text()
         assert 'IN-1226-' not in value and 'MDIP_V1.0' not in value, f
-print('PASS: 8 pages; local links, fragments, image alt attributes, metadata and publication boundaries.')
+home=(SITE/'index.html').read_text()
+assert home.index('id="challenge"') < home.index('id="architecture"') < home.index('id="platforms"')
+assert home.count('data-intelligence-flow') == 1
+assert home.count('data-flow-stage=') == 5
+assert home.count('data-origin=') == 6
+assert 'Research-stage technology vision' in home and 'proposed directions' in home
+assert 'Decision support, not autonomous decision-making.' in home
+print('PASS: 8 pages; local links, fragments, image alt attributes, metadata, conceptual flow and publication boundaries.')
+
